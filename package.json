@@ -1,7 +1,7 @@
 {
   "name": "@itsaorg/tron-contracts-blueprint",
   "description": "TRON smart-contract blueprint: Hardhat 2 with tron-solc, a local TRON node, numbered migrations, generated ABIs, an address book and energy sponsorship config, with the ts-blueprint toolchain and an init CLI",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "author": {
     "name": "Astitv Singh",
     "url": "https://github.com/astitvsingh"
