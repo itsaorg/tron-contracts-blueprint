@@ -1,0 +1,9 @@
+dist/
+coverage/
+docs/
+node_modules/
+artifacts/
+cache/
+**/types/typechain/
+# 📤 cli/: compiled init CLI from ts-blueprint (npm run cli:export)
+cli/

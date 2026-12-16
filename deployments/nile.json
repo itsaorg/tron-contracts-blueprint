@@ -1,0 +1,8 @@
+{
+  "network": "nile",
+  "chainId": "0xcd8690dc",
+  "contracts": {
+    "ExampleToken": null
+  },
+  "migrations": []
+}

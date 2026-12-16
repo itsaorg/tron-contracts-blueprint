@@ -1,0 +1,576 @@
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>@itsaorg/tron-contracts-blueprint</title><meta name="description" content="Documentation for @itsaorg/tron-contracts-blueprint"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">@itsaorg/tron-contracts-blueprint</a>
+<div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
+<ul role="listbox" id="tsd-search-results"></ul>
+<div id="tsd-search-status" aria-live="polite" aria-atomic="true">
+<div>Preparing search index...</div></div></dialog><a href="#" class="tsd-widget menu" id="tsd-toolbar-menu-trigger" data-toggle="menu" aria-label="Menu"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-menu"></use></svg></a></div></header>
+<div class="container container-main">
+<div class="col-content">
+<div class="tsd-page-title">
+<h1>@itsaorg/tron-contracts-blueprint</h1></div>
+<div class="tsd-panel tsd-typography"><!--
+ Copyright 2026 Astitv Singh <https://github.com/astitvsingh>.
+ SPDX-License-Identifier: Apache-2.0
+-->
+<h1 id="⛓️-tron-contracts-blueprint-" class="tsd-anchor-link">⛓️ TRON Contracts Blueprint (<code>@itsaorg/tron-contracts-blueprint</code>)<a href="#⛓️-tron-contracts-blueprint-" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<p>A GitHub template and an <code>npx</code> init CLI for TRON smart contracts in Solidity. It is derived from <a href="https://github.com/itsaorg/ts-blueprint"><code>itsaorg/ts-blueprint</code></a> and keeps its <code>.devenv</code> scripts, Husky, Changesets, Git Flow and <code>npm run check</code>. It adds Hardhat 2 with tron-solc through <code>@openzeppelin/hardhat-tron</code>, a local TRON node in Docker, numbered migrations with multisig proposals, generated ABIs, a per-network address book, energy sponsorship settings, and a typed TypeScript package with bigint reads and unsigned transaction builders.</p>
+<p>A minimal TRC-20, <code>ExampleToken</code>, runs through every stage, so each script has something real to compile, deploy and test. Replace it with your own contracts.</p>
+<hr>
+<h2 id="📑-table-of-contents" class="tsd-anchor-link">📑 Table of Contents<a href="#📑-table-of-contents" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<ul>
+<li><a href="#%EF%B8%8F-tron-contracts-blueprint-itsaorgtron-contracts-blueprint">⛓️ TRON Contracts Blueprint (<code>@itsaorg/tron-contracts-blueprint</code>)</a>
+<ul>
+<li><a href="#-table-of-contents">📑 Table of Contents</a></li>
+<li><a href="#-1-quick-start-with-the-init-cli">🚀 1. Quick Start With the Init CLI</a></li>
+<li><a href="#-2-where-the-blueprint-sits">🌳 2. Where the Blueprint Sits</a></li>
+<li><a href="#-3-contracts">🧱 3. Contracts</a></li>
+<li><a href="#-4-migrations">🚚 4. Migrations</a></li>
+<li><a href="#-5-local-tron-node">🐳 5. Local TRON Node</a></li>
+<li><a href="#-6-package">📦 6. Package</a></li>
+<li><a href="#-7-energy-sponsorship">⚡ 7. Energy Sponsorship</a></li>
+<li><a href="#-8-rules-every-project-keeps">🔒 8. Rules Every Project Keeps</a></li>
+<li><a href="#-9-creating-a-project-from-it">🌱 9. Creating a Project From It</a></li>
+<li><a href="#-10-scripts">🧭 10. Scripts</a></li>
+<li><a href="#-11-ci">🧪 11. CI</a></li>
+<li><a href="#-12-release">🚀 12. Release</a></li>
+<li><a href="#-13-git-flow">🌿 13. Git Flow</a></li>
+<li><a href="#-14-layout">📁 14. Layout</a></li>
+<li><a href="#-15-license">📄 15. License</a></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="🚀-1-quick-start-with-the-init-cli" class="tsd-anchor-link">🚀 1. Quick Start With the Init CLI<a href="#🚀-1-quick-start-with-the-init-cli" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="bash"><span class="hl-0">npx</span><span class="hl-1"> </span><span class="hl-2">@itsaorg/tron-contracts-blueprint</span><span class="hl-1"> </span><span class="hl-2">init</span><span class="hl-1"> </span><span class="hl-2">my-contracts</span>
+</code><button type="button">Copy</button></pre>
+
+<p>The CLI asks for the name, description, author and GitHub repository, then downloads this template at the tag that matches the CLI's version. It copies the files, sets the identity in <code>package.json</code>, <code>NOTICE</code> and <code>CITATION.cff</code>, starts a git repository on <code>develop</code>, and runs <code>npm run setup</code>. A project made from it is private: its <code>package.json</code> gets <code>&quot;private&quot;: true</code> and has no <code>cli/</code> folder.</p>
+<p>Running it again in the same folder is safe. Files that already match are left alone, files you changed are kept, and <code>--force</code> overwrites them.</p>
+<pre><code class="mermaid">flowchart LR
+    A["🧑 npx @itsaorg/tron-contracts-blueprint init my-contracts"]:::step --> B["❓ name · description · author · repo"]:::step
+    B --> C["⬇️ git clone --depth 1 v&lt;version&gt;"]:::step --> D["📄 copy files · set identity"]:::step
+    D --> E["🌿 git init · main → develop"]:::step --> F["🧰 npm run setup"]:::step --> G["✅ npm run check"]:::done
+
+    classDef step fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
+</code><button type="button">Copy</button></pre>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Flag</th>
+<th style="text-align:left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>-y</code>, <code>--yes</code></td>
+<td style="text-align:left">Takes the defaults and fails instead of asking.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--name</code>, <code>--description</code></td>
+<td style="text-align:left">Sets the package name and description.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--author</code>, <code>--repo &lt;o/r&gt;</code></td>
+<td style="text-align:left">Sets the author and the GitHub repository.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--force</code></td>
+<td style="text-align:left">Overwrites files you changed.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--dry-run</code></td>
+<td style="text-align:left">Reports what it would do and writes nothing.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--no-git</code>, <code>--no-install</code></td>
+<td style="text-align:left">Skips <code>git init</code> or <code>npm run setup</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>--ref &lt;tag&gt;</code>, <code>--source &lt;dir&gt;</code></td>
+<td style="text-align:left">Uses another tag, or a local copy of the template.</td>
+</tr>
+</tbody>
+</table>
+<p>The CLI in <code>cli/</code> is compiled from <code>ts-blueprint</code>'s <code>src/cli</code> with <code>npm run cli:export</code> there. It is not edited in this repository.</p>
+<p>You need Node.js 26 and Docker (for the local TRON node). After the CLI finishes:</p>
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">tron:node:start</span><span class="hl-1">         </span><span class="hl-3"># local TRON node on 127.0.0.1:9090</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">migrate:up</span><span class="hl-1"> </span><span class="hl-4">--</span><span class="hl-1"> </span><span class="hl-2">tre</span><span class="hl-1">       </span><span class="hl-3"># deploy ExampleToken on it</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">check</span><span class="hl-1">                   </span><span class="hl-3"># the full gate, same as CI</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="🌳-2-where-the-blueprint-sits" class="tsd-anchor-link">🌳 2. Where the Blueprint Sits<a href="#🌳-2-where-the-blueprint-sits" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The blueprint gives the tooling, this template adds the TRON contract pipeline, and each project adds its own contracts.</p>
+<pre><code class="mermaid">flowchart LR
+    BP["📦 itsaorg/ts-blueprint<br/>.devenv · Husky · Changesets · Git Flow · init CLI"]:::blueprint
+    TPL["⛓️ itsaorg/tron-contracts-blueprint<br/>Hardhat 2 · tron-solc · TRE · migrations · ABIs"]:::template
+    P1["🪙 your token contracts"]:::project
+    P2["🏦 your protocol contracts"]:::project
+
+    BP --> TPL
+    TPL --> P1
+    TPL --> P2
+
+    classDef blueprint fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef template fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef project fill:#dcfce7,stroke:#16a34a,color:#14532d
+</code><button type="button">Copy</button></pre>
+
+<h2 id="🧱-3-contracts" class="tsd-anchor-link">🧱 3. Contracts<a href="#🧱-3-contracts" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Sources live in one folder per suite under <code>contracts/&lt;suite&gt;/</code>, with test-only harnesses in <code>contracts/&lt;suite&gt;/mocks/</code> (never shipped). <code>hardhat.config.cjs</code> compiles them with tron-solc 0.8.26, optimizer 200 runs, Cancun and <code>viaIR</code>, the settings <code>@openzeppelin/tron-contracts</code> and the Tronscan verification bundle use.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Contract</th>
+<th style="text-align:left">Where</th>
+<th style="text-align:left">What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>ExampleToken</code></td>
+<td style="text-align:left"><code>contracts/example/ExampleToken.sol</code></td>
+<td style="text-align:left">A TRC-20 on OpenZeppelin's <code>TRC20</code>: name, symbol, 6 decimals, a fixed supply minted once to a holder.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="mermaid">flowchart LR
+    SOL["🧱 contracts/&lt;suite&gt;/*.sol"]:::src --> C["⚙️ npm run hardhat:compile<br/>tron-solc 0.8.26"]:::run
+    C --> A[("artifacts/ · types/typechain/")]:::out
+    A --> ABI["🧬 npm run abi:generate<br/>src/abi/*.ts"]:::gen
+    DEP["📒 deployments/*.json"]:::out --> ABI
+    A --> T["🧪 npm run hardhat:test<br/>on the local node"]:::gen
+
+    classDef src fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef run fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef out fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef gen fill:#dcfce7,stroke:#16a34a,color:#14532d
+</code><button type="button">Copy</button></pre>
+
+<p>To add a suite: put the contracts in <code>contracts/&lt;suite&gt;/</code>, add a row for each shipped ABI to <code>SHIPPED</code> in <code>.devenv/deps/abi/generate.mjs</code>, add the contract names to <code>src/types/contract-name.ts</code> and <code>deployments/*.json</code>, write the migration with <code>npm run migrate:new -- &lt;suite&gt;-&lt;step&gt;</code>, and add tests in <code>tests/hardhat/</code>. <code>@openzeppelin/hardhat-tron</code> runs one tron-solc version per Hardhat run, so a suite on another compiler needs its own config and its own artifacts folder.</p>
+<h2 id="🚚-4-migrations" class="tsd-anchor-link">🚚 4. Migrations<a href="#🚚-4-migrations" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Each file in <code>migrations/</code> is one ordered step, named <code>NNN-kebab-name.ts</code> (001, 002, ... with no gap). It default-exports <code>defineMigration({ description, run })</code>, and <code>run</code> may only <code>deploy</code>, <code>call</code>, read an earlier <code>address</code>, and read an <code>account</code> or <code>amount</code> from <code>migrations/params/&lt;network&gt;.json</code>.</p>
+<pre><code class="ts"><span class="hl-5">export</span><span class="hl-1"> </span><span class="hl-5">default</span><span class="hl-1"> </span><span class="hl-0">defineMigration</span><span class="hl-1">({</span><br/><span class="hl-1">  </span><span class="hl-6">description:</span><span class="hl-1"> </span><span class="hl-2">&quot;Deploy ExampleToken(holder, initialSupply).&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">  </span><span class="hl-4">async</span><span class="hl-1"> </span><span class="hl-0">run</span><span class="hl-1">(</span><span class="hl-6">ctx</span><span class="hl-1">) {</span><br/><span class="hl-1">    </span><span class="hl-5">await</span><span class="hl-1"> </span><span class="hl-6">ctx</span><span class="hl-1">.</span><span class="hl-0">deploy</span><span class="hl-1">(</span><span class="hl-2">&quot;ExampleToken&quot;</span><span class="hl-1">, [</span><span class="hl-5">await</span><span class="hl-1"> </span><span class="hl-6">ctx</span><span class="hl-1">.</span><span class="hl-0">account</span><span class="hl-1">(</span><span class="hl-2">&quot;holder&quot;</span><span class="hl-1">), </span><span class="hl-6">ctx</span><span class="hl-1">.</span><span class="hl-0">amount</span><span class="hl-1">(</span><span class="hl-2">&quot;initialSupply&quot;</span><span class="hl-1">)]);</span><br/><span class="hl-1">  },</span><br/><span class="hl-1">});</span>
+</code><button type="button">Copy</button></pre>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Network</th>
+<th style="text-align:left">How migrations run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>tre</code></td>
+<td style="text-align:left">Live, from the TRE dev key, on the <code>tron-tre</code> container. Each migration is recorded in <code>deployments/tre.json</code> (git-ignored) before the next one starts.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>nile</code>, <code>mainnet</code></td>
+<td style="text-align:left"><code>migrate:propose</code> writes <code>proposals/&lt;network&gt;/NNN-name.json</code> with unsigned steps and bytecode hashes. After the multisig executes one, <code>migrate:record</code> adds it to <code>deployments/&lt;network&gt;.json</code>.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="mermaid">sequenceDiagram
+    autonumber
+    actor M as 🧑‍💻 maintainer
+    participant P as 📄 proposals/&lt;network&gt;
+    participant S as 🔐 multisig + timelock
+    participant B as 📒 deployments/&lt;network&gt;.json
+
+    M->>P: npm run migrate:propose -- mainnet
+    P->>S: unsigned steps + bytecode sha256
+    Note over S: signers check the hashes against their own build
+    S-->>M: executed, addresses on chain
+    M->>B: npm run migrate:record -- mainnet 001 ExampleToken=T...
+</code><button type="button">Copy</button></pre>
+
+<pre><code class="mermaid">stateDiagram-v2
+    direction LR
+    [*] --> Pending
+    Pending --> Applied: migrate:up or migrate:record
+    Applied --> Refused: file edited (sha256 changed)
+    Refused --> Applied: revert the edit
+
+    classDef pending fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef bad fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    class Pending pending
+    class Applied ok
+    class Refused bad
+</code><button type="button">Copy</button></pre>
+
+<p><code>deployments/&lt;network&gt;.json</code> keeps, like tronbox's Migrations contract, the list of applied migrations with the sha256 of each file. The runner refuses to go on when an applied file was edited: an applied migration is history, so a change is a new numbered file. A param that is not decided yet is <code>null</code>, and any migration that reads it stops, so a proposal never carries a guessed account or amount. Amounts in params are decimal strings and become <code>bigint</code> before they reach a contract. The Hardhat tests deploy through the same migrations, so the deploy path is tested on every run.</p>
+<h2 id="🐳-5-local-tron-node" class="tsd-anchor-link">🐳 5. Local TRON Node<a href="#🐳-5-local-tron-node" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="mermaid">flowchart LR
+    start["▶️ npm run tron:node:start"]:::run --> node["🐳 tron-tre<br/>tronbox/tre · port 9090"]:::node
+    node --> up["🚚 migrate:up -- tre"]:::use
+    node --> test["🧪 hardhat:test"]:::use
+    node --> check["✅ check"]:::use
+    stop["⏹️ npm run tron:node:stop"]:::stop -.-> node
+
+    classDef run fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef node fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef use fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef stop fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+</code><button type="button">Copy</button></pre>
+
+<p><code>npm run tron:node:start</code> runs <code>tronbox/tre</code> as the <code>tron-tre</code> container on <code>127.0.0.1:9090</code>, waits until it answers and mines one block past genesis. <code>hardhat:test</code>, <code>migrate:up</code> and <code>check</code> reuse it while it is up; without it, <code>hardhat:test</code> starts its own node through the plugin and removes it after the run. The node keeps no state across restarts, and the runner notices a reset node (its local book no longer matches the chain) and starts again from migration 001.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Variable</th>
+<th style="text-align:left">Default</th>
+<th style="text-align:left">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>TRE_IMAGE</code></td>
+<td style="text-align:left"><code>tronbox/tre:dev</code></td>
+<td style="text-align:left">The local node image.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>TRE_URL</code></td>
+<td style="text-align:left"><code>http://127.0.0.1:9090/jsonrpc</code></td>
+<td style="text-align:left">The node's JSON-RPC endpoint.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>TRE_PRIVATE_KEY</code></td>
+<td style="text-align:left">the well-known TRE dev key</td>
+<td style="text-align:left">Local node only. Never fund it on Nile or mainnet.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="📦-6-package" class="tsd-anchor-link">📦 6. Package<a href="#📦-6-package" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>src/</code> is a TypeScript package for apps that talk to the contracts: typed ABIs, the address book, bigint reads and unsigned transaction builders. It holds no key and signs nothing, and runs in Node and the browser with TronWeb 6 as a peer dependency.</p>
+<pre><code class="mermaid">flowchart LR
+    app["🌐 your app"]:::app --> reads["📖 reads (bigint)"]:::lib
+    app --> builders["🛠️ builders (unsigned tx)"]:::lib
+    reads --> tw["⚙️ TronWeb"]:::tw
+    builders --> tw
+    tw --> wallet["👛 wallet or multisig signs"]:::tw
+    book["📒 deployments/*.json"]:::book --> reads
+    book --> builders
+
+    classDef app fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef lib fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef tw fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef book fill:#fef3c7,stroke:#d97706,color:#78350f
+</code><button type="button">Copy</button></pre>
+
+<pre><code class="ts"><span class="hl-5">import</span><span class="hl-1"> { </span><span class="hl-6">buildTransfer</span><span class="hl-1">, </span><span class="hl-6">readBalanceOf</span><span class="hl-1">, </span><span class="hl-6">readTotalSupply</span><span class="hl-1"> } </span><span class="hl-5">from</span><span class="hl-1"> </span><span class="hl-2">&quot;my-contracts&quot;</span><span class="hl-1">;</span><br/><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-7">balance</span><span class="hl-1"> = </span><span class="hl-5">await</span><span class="hl-1"> </span><span class="hl-0">readBalanceOf</span><span class="hl-1">(</span><span class="hl-6">tronWeb</span><span class="hl-1">, </span><span class="hl-2">&quot;nile&quot;</span><span class="hl-1">, </span><span class="hl-6">account</span><span class="hl-1">); </span><span class="hl-3">// bigint base units</span><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-7">supply</span><span class="hl-1"> = </span><span class="hl-5">await</span><span class="hl-1"> </span><span class="hl-0">readTotalSupply</span><span class="hl-1">(</span><span class="hl-6">tronWeb</span><span class="hl-1">, </span><span class="hl-2">&quot;nile&quot;</span><span class="hl-1">);</span><br/><span class="hl-4">const</span><span class="hl-1"> </span><span class="hl-7">unsigned</span><span class="hl-1"> = </span><span class="hl-5">await</span><span class="hl-1"> </span><span class="hl-0">buildTransfer</span><span class="hl-1">(</span><span class="hl-6">tronWeb</span><span class="hl-1">, </span><span class="hl-2">&quot;nile&quot;</span><span class="hl-1">, </span><span class="hl-6">from</span><span class="hl-1">, </span><span class="hl-6">to</span><span class="hl-1">, </span><span class="hl-8">1_500_000</span><span class="hl-4">n</span><span class="hl-1">);</span><br/><span class="hl-3">// The wallet signs and broadcasts `unsigned`.</span>
+</code><button type="button">Copy</button></pre>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Export</th>
+<th style="text-align:left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>exampleTokenAbi</code>, <code>deployments</code></td>
+<td style="text-align:left">Generated by <code>npm run abi:generate</code>, typed <code>as const</code>. Never edited by hand.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>addressOf(network, name)</code>, <code>addressBook(network)</code></td>
+<td style="text-align:left">Reads the address book. <code>addressOf</code> throws <code>NotDeployedError</code>, never guesses.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>callWords</code>, <code>callUint</code>, <code>decodeWords</code></td>
+<td style="text-align:left">Constant calls whose uint256 words decode straight to <code>bigint</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>buildCall</code>, <code>addressParam</code>, <code>uintParam</code></td>
+<td style="text-align:left">An unsigned <code>TriggerSmartContract</code> transaction with typed arguments.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>readBalanceOf</code>, <code>readTotalSupply</code>, <code>buildTransfer</code></td>
+<td style="text-align:left">The ExampleToken reader and builder. Copy the file for each contract.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>toCallValue</code>, <code>toUint256</code>, <code>baseUnitsPerToken</code>, <code>SUN_PER_TRX</code></td>
+<td style="text-align:left">Unit helpers. <code>toCallValue</code> refuses amounts above <code>Number.MAX_SAFE_INTEGER</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>.sol</code> sources ship under <code>&lt;package&gt;/contracts/*</code> and the address book under <code>&lt;package&gt;/deployments/*.json</code>.</p>
+<h2 id="⚡-7-energy-sponsorship" class="tsd-anchor-link">⚡ 7. Energy Sponsorship<a href="#⚡-7-energy-sponsorship" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>energy/sponsorship.json</code> is the one place that records how each deployed contract pays for energy on each network: the sponsor account, a daily energy budget, and per contract its address, which key signs its settings, <code>consumeUserResourcePercent</code> and <code>originEnergyLimit</code>. It ships in the package. Values start <code>null</code> or <code>&quot;0&quot;</code> until they are decided; amounts are decimal strings.</p>
+<pre><code class="json"><span class="hl-1">{</span><br/><span class="hl-1">  </span><span class="hl-9">&quot;nile&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">    </span><span class="hl-9">&quot;sponsorAccount&quot;</span><span class="hl-1">: </span><span class="hl-4">null</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-9">&quot;dailyBudgetEnergy&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;0&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">    </span><span class="hl-9">&quot;contracts&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">      </span><span class="hl-9">&quot;ExampleToken&quot;</span><span class="hl-1">: {</span><br/><span class="hl-1">        </span><span class="hl-9">&quot;address&quot;</span><span class="hl-1">: </span><span class="hl-4">null</span><span class="hl-1">,</span><br/><span class="hl-1">        </span><span class="hl-9">&quot;signer&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;sponsor&quot;</span><span class="hl-1">,</span><br/><span class="hl-1">        </span><span class="hl-9">&quot;consumeUserResourcePercent&quot;</span><span class="hl-1">: </span><span class="hl-8">100</span><span class="hl-1">,</span><br/><span class="hl-1">        </span><span class="hl-9">&quot;originEnergyLimit&quot;</span><span class="hl-1">: </span><span class="hl-2">&quot;0&quot;</span><br/><span class="hl-1">      }</span><br/><span class="hl-1">    }</span><br/><span class="hl-1">  }</span><br/><span class="hl-1">}</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="🔒-8-rules-every-project-keeps" class="tsd-anchor-link">🔒 8. Rules Every Project Keeps<a href="#🔒-8-rules-every-project-keeps" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="mermaid">flowchart LR
+    R(("🔒 Contract rules")):::core
+    R --> A["💰 Amounts are bigint in code,<br/>decimal strings in JSON"]:::money
+    R --> K["🗝️ Nothing reaches Nile or mainnet<br/>from a single key"]:::key
+    R --> H["📜 Applied migrations are history:<br/>change through a new file"]:::data
+    R --> N["❓ Undecided params stay null:<br/>no guessed address or amount"]:::ops
+
+    classDef core fill:#1e293b,stroke:#0f172a,color:#f8fafc
+    classDef money fill:#fef9c3,stroke:#ca8a04,color:#713f12
+    classDef key fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef data fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef ops fill:#dcfce7,stroke:#16a34a,color:#14532d
+</code><button type="button">Copy</button></pre>
+
+<ul>
+<li>A token amount is never a JavaScript <code>number</code>. Raw balances pass what a <code>number</code> holds exactly (2⁵³), so amounts are <code>bigint</code> in code and decimal strings in JSON.</li>
+<li>The package builds transactions unsigned. A wallet or the multisig signs them.</li>
+<li>Proposals carry the sha256 of each creation bytecode, so every signer can check it against their own build before signing.</li>
+</ul>
+<h2 id="🌱-9-creating-a-project-from-it" class="tsd-anchor-link">🌱 9. Creating a Project From It<a href="#🌱-9-creating-a-project-from-it" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>The init CLI (§1) does all of this. To do it by hand instead:</p>
+<pre><code class="mermaid">flowchart TD
+    A["1️⃣ Use this template<br/>new repository, private"]:::step --> B["2️⃣ Clone it<br/>npm run setup"]:::step
+    B --> C["3️⃣ Rename: package.json, CITATION.cff,<br/>NOTICE; private: true, drop bin and cli/"]:::step
+    C --> D["4️⃣ Replace contracts/example/<br/>and migration 001"]:::step
+    D --> E["5️⃣ Set migrations/params and<br/>energy/sponsorship.json"]:::step
+    E --> F["✅ npm run check"]:::done
+
+    classDef step fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
+</code><button type="button">Copy</button></pre>
+
+<ol>
+<li>On GitHub, <strong>Use this template</strong> and create a private repository. <code>main</code> holds the latest release.</li>
+<li>Clone it, then <code>npm run setup</code>.</li>
+<li>Set <code>name</code>, <code>description</code>, <code>repository</code>, <code>bugs</code> and <code>homepage</code> in <code>package.json</code>, and the title in <code>.github/CITATION.cff</code> and <code>NOTICE</code>. Set <code>&quot;private&quot;: true</code>, and remove <code>bin</code>, <code>blueprint</code> and the <code>cli/</code> folder.</li>
+<li>Replace <code>contracts/example/</code> with your suite and rewrite <code>migrations/001-example-token.ts</code> before it runs anywhere but <code>tre</code>.</li>
+<li>Set the accounts and amounts in <code>migrations/params/&lt;network&gt;.json</code> when they are decided.</li>
+</ol>
+<p>To publish the package of a project, set <code>&quot;private&quot;: false</code> and use npm trusted publishing (<code>npm run npm:trust</code>).</p>
+<h2 id="🧭-10-scripts" class="tsd-anchor-link">🧭 10. Scripts<a href="#🧭-10-scripts" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Every command runs through <code>npm run</code> or a <code>./.devenv</code> script. The blueprint scripts are kept; these are the ones this template adds:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Script</th>
+<th style="text-align:left">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>npm run hardhat:compile</code></td>
+<td style="text-align:left">tron-solc 0.8.26, optimizer 200, Cancun, <code>viaIR</code>, plus typechain typings.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run hardhat:test</code></td>
+<td style="text-align:left">Contract tests on a local TRON node (TRE) in Docker.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run abi:generate</code></td>
+<td style="text-align:left">Writes <code>src/abi/</code> from the artifacts and <code>deployments/*.json</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run migrate:status -- &lt;network&gt;</code></td>
+<td style="text-align:left">Lists each migration as applied or pending on <code>tre</code>, <code>nile</code> or <code>mainnet</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run migrate:up -- tre [--to NNN]</code></td>
+<td style="text-align:left">Runs the pending migrations on the local node, in order.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run migrate:propose -- &lt;nile|mainnet&gt;</code></td>
+<td style="text-align:left">Writes the pending migrations as unsigned proposals. Same bytes every run.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run migrate:record -- &lt;network&gt; NNN Name=T...</code></td>
+<td style="text-align:left">Records an executed proposal and the addresses it deployed.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run migrate:new -- &lt;name&gt;</code></td>
+<td style="text-align:left">Writes the next numbered migration file.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run contracts:verify -- &lt;nile|mainnet&gt;</code></td>
+<td style="text-align:left">Compiles, then writes the Tronscan bundle to <code>verification/&lt;network&gt;/&lt;Contract&gt;/</code>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run tron:node:start</code> / <code>tron:node:stop</code></td>
+<td style="text-align:left">Starts or removes the <code>tron-tre</code> node on port 9090.</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run check</code></td>
+<td style="text-align:left">The full gate, same as CI: compile, ABIs, typecheck, format, lint, layout, unit, build, contract tests, pack.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="mermaid">mindmap
+  root((⛓️ npm run))
+    🛠️ Develop
+      setup
+      tron:node:start
+      tron:node:stop
+    🧱 Contracts
+      hardhat:compile
+      hardhat:test
+      abi:generate
+      contracts:verify
+    🚚 Migrations
+      migrate:new
+      migrate:status
+      migrate:up
+      migrate:propose
+      migrate:record
+    🌿 Git Flow
+      gf:feature:start
+      gf:feature:publish
+      gf:feature:finish
+    🏷️ Release
+      changeset:add
+      changeset:version
+      git:tag:version
+</code><button type="button">Copy</button></pre>
+
+<p><code>npm run check</code> runs these steps in order and stops at the first failure. Docker must be running for <code>hardhat:test</code>.</p>
+<pre><code class="mermaid">flowchart LR
+    s1["🧱 hardhat:compile"]:::c --> s2["🧬 abi:generate"]:::c --> s3["🔎 tsc:typecheck"]:::s --> s4["🎨 prettier:check"]:::s --> s5["🧹 eslint:lint"]:::s
+    s5 --> s6["📐 layout:check"]:::s --> s7["🧪 vitest:run"]:::t --> s8["🏗️ tsc:build"]:::t --> s9["⛓️ hardhat:test"]:::ok --> s10["📦 npm:pack:smoke"]:::ok
+
+    classDef c fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef s fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef t fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#14532d
+</code><button type="button">Copy</button></pre>
+
+<h2 id="🧪-11-ci" class="tsd-anchor-link">🧪 11. CI<a href="#🧪-11-ci" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p><code>.github/workflows/ci.yml</code> runs on every pull request into <code>main</code> or <code>develop</code> and on every push to them. The GitHub runner has Docker, so the contract tests run on a real local TRON node there too.</p>
+<pre><code class="mermaid">flowchart LR
+    EV["🔀 PR or push<br/>main · develop"]:::ev --> CO["⬇️ checkout"]:::s --> SU["🧰 setup<br/>Node from .nvmrc · npm clean-install"]:::s --> CH["✅ npm run check"]:::s --> PS["📦 npm run npm:pack:smoke"]:::s --> OK["🟢 ci / ci"]:::ok
+
+    classDef ev fill:#ede9fe,stroke:#7c3aed,color:#3b0764
+    classDef s fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef ok fill:#dcfce7,stroke:#16a34a,color:#14532d
+</code><button type="button">Copy</button></pre>
+
+<h2 id="🚀-12-release" class="tsd-anchor-link">🚀 12. Release<a href="#🚀-12-release" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>On a <code>v*</code> tag, <code>.github/workflows/release.yml</code> runs <code>npm run check</code>, then <code>npm run npm:release</code>, then creates the GitHub Release with generated notes. The npm step runs only when <code>cli/main.js</code> exists, so this template publishes <code>@itsaorg/tron-contracts-blueprint</code> (the init CLI) and a project made from it skips that step.</p>
+<pre><code class="mermaid">sequenceDiagram
+    autonumber
+    actor Me as 🧑‍💻 maintainer
+    participant GH as 🐙 GitHub
+    participant WF as 🚀 release.yml
+    participant NPM as 📦 npm
+
+    Me->>GH: npm run git:tag:version -- --push (v0.3.0 on main)
+    GH->>WF: push tag v0.3.0
+    WF->>WF: npm clean-install · npm run check
+    WF->>NPM: npm run npm:release (template only, cli/ present)
+    WF->>GH: create GitHub Release v0.3.0 with generated notes
+    Me->>WF: npm run gh:run:watch -- release.yml v0.3.0
+</code><button type="button">Copy</button></pre>
+
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Dependency</th>
+<th style="text-align:left">Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><code>v&lt;version&gt;</code> tag on <code>main</code></td>
+<td style="text-align:left"><code>npm run git:tag:version -- --push</code>, from the <code>package.json</code> version</td>
+</tr>
+<tr>
+<td style="text-align:left">The version bump</td>
+<td style="text-align:left"><code>npm run changeset:version</code> on the release branch (Changesets)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>npm run check</code> passing</td>
+<td style="text-align:left">The same gate as CI</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>id-token: write</code></td>
+<td style="text-align:left">npm trusted publishing for the template package (<code>npm run npm:trust</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><code>contents: write</code></td>
+<td style="text-align:left">Granted in <code>release.yml</code>, for the GitHub Release</td>
+</tr>
+</tbody>
+</table>
+<h2 id="🌿-13-git-flow" class="tsd-anchor-link">🌿 13. Git Flow<a href="#🌿-13-git-flow" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Work starts from an issue, lands on <code>develop</code> through a feature pull request with a merge commit, and reaches <code>main</code> through a release branch. Only <code>main</code> and <code>develop</code> stay once work is merged. <code>main</code> always holds the latest release, which is what <strong>Use this template</strong> copies.</p>
+<pre><code class="mermaid">gitGraph
+    commit id: "Initial commit"
+    branch develop
+    checkout develop
+    branch feature/1-example-token
+    checkout feature/1-example-token
+    commit id: "feat: example token"
+    checkout develop
+    merge feature/1-example-token id: "PR #2"
+    branch release/0.1.0
+    checkout release/0.1.0
+    commit id: "changeset:version"
+    checkout main
+    merge release/0.1.0 id: "v0.1.0" tag: "v0.1.0"
+    checkout develop
+    merge main id: "back-merge"
+</code><button type="button">Copy</button></pre>
+
+<pre><code class="bash"><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">gf:feature:start</span><span class="hl-1"> </span><span class="hl-4">--</span><span class="hl-1"> &lt;</span><span class="hl-2">issu</span><span class="hl-1">e&gt;</span><span class="hl-2">-</span><span class="hl-1">&lt;</span><span class="hl-2">slu</span><span class="hl-1">g&gt;      </span><span class="hl-3"># branch off develop</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">changeset:add</span><span class="hl-1">                           </span><span class="hl-3"># skip only for docs and chores</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">gf:feature:publish</span><span class="hl-1"> </span><span class="hl-4">--</span><span class="hl-1"> </span><span class="hl-4">--body-file</span><span class="hl-1"> </span><span class="hl-2">.git/pr-body.md</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">gf:feature:finish</span><span class="hl-1"> </span><span class="hl-4">--</span><span class="hl-1"> </span><span class="hl-4">--allow-unapproved</span><span class="hl-1"> </span><span class="hl-4">--pr</span><span class="hl-1"> &lt;n&gt; </span><span class="hl-4">--merge</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">gf:release:start</span><span class="hl-1"> </span><span class="hl-4">--</span><span class="hl-1"> &lt;</span><span class="hl-2">x.y.</span><span class="hl-1">z&gt;             </span><span class="hl-3"># then npm run changeset:version</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">gf:release:publish</span><span class="hl-1">                      </span><span class="hl-3"># PR into main</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">gf:release:finish</span><span class="hl-1"> </span><span class="hl-4">--</span><span class="hl-1"> </span><span class="hl-4">--allow-unapproved</span><span class="hl-1"> </span><span class="hl-3"># after the PR merges</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">git:tag:version</span><span class="hl-1"> </span><span class="hl-4">--</span><span class="hl-1"> </span><span class="hl-4">--push</span><span class="hl-1">               </span><span class="hl-3"># triggers release.yml</span><br/><span class="hl-0">npm</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">gh:run:watch</span><span class="hl-1"> </span><span class="hl-4">--</span><span class="hl-1"> </span><span class="hl-2">release.yml</span><span class="hl-1"> </span><span class="hl-2">v</span><span class="hl-1">&lt;</span><span class="hl-2">x.y.</span><span class="hl-1">z&gt;    </span><span class="hl-3"># follow the release run</span>
+</code><button type="button">Copy</button></pre>
+
+<h2 id="📁-14-layout" class="tsd-anchor-link">📁 14. Layout<a href="#📁-14-layout" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<pre><code class="text">cli/                  # the init CLI, exported from ts-blueprint (do not edit)
+contracts/            # Solidity, one folder per suite, shipped in the package
+└── example/          # ExampleToken, the minimal TRC-20 every stage runs
+migrations/           # NNN-kebab-name.ts, run in order; params/&lt;network&gt;.json
+scripts/migrate/      # the migration runner (catalog, book, live and propose executors)
+deployments/          # nile.json and mainnet.json: addresses and applied migrations; null means not deployed
+proposals/            # unsigned multisig steps written by migrate:propose
+energy/               # sponsorship.json: energy settings per network and contract
+src/                  # the package: abi/ (generated), addresses, calls, example-token, units
+hardhat.config.cjs    # tron-solc 0.8.26 profile and the local node
+tests/hardhat/        # contract and migration tests on the local TRON node
+tests/unit/           # package tests (vitest)
+tests/consumer/       # the package entry and package.json shape
+tests/devenv/         # blueprint .devenv helper tests
+</code><button type="button">Copy</button></pre>
+
+<h2 id="📄-15-license" class="tsd-anchor-link">📄 15. License<a href="#📄-15-license" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Apache-2.0. See <a href="media/LICENSE"><code>LICENSE</code></a> and <a href="media/NOTICE"><code>NOTICE</code></a>.</p>
+</div></div>
+<div class="col-sidebar">
+<div class="page-menu">
+<div class="tsd-navigation settings">
+<details class="tsd-accordion"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>Settings</h3></summary>
+<div class="tsd-accordion-details">
+<div class="tsd-filter-visibility"><span class="settings-label">Member Visibility</span>
+<ul id="tsd-filter-options">
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-protected" name="protected"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Protected</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-inherited" name="inherited" checked/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>Inherited</span></label></li>
+<li class="tsd-filter-item"><label class="tsd-filter-input"><input type="checkbox" id="tsd-filter-external" name="external"/><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect class="tsd-checkbox-background" width="30" height="30" x="1" y="1" rx="6" fill="none"></rect><path class="tsd-checkbox-checkmark" d="M8.35422 16.8214L13.2143 21.75L24.6458 10.25" stroke="none" stroke-width="3.5" stroke-linejoin="round" fill="none"></path></svg><span>External</span></label></li></ul></div>
+<div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
+<details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
+<h3>On This Page</h3></summary>
+<div class="tsd-accordion-details"><a href="#⛓️-tron-contracts-blueprint-"><span>⛓️ <wbr/>TRON <wbr/>Contracts <wbr/>Blueprint ()</span></a>
+<ul>
+<li><a href="#📑-table-of-contents"><span>📑 <wbr/>Table of <wbr/>Contents</span></a></li>
+<li><a href="#🚀-1-quick-start-with-the-init-cli"><span>🚀 1. <wbr/>Quick <wbr/>Start <wbr/>With the <wbr/>Init <wbr/>CLI</span></a></li>
+<li><a href="#🌳-2-where-the-blueprint-sits"><span>🌳 2. <wbr/>Where the <wbr/>Blueprint <wbr/>Sits</span></a></li>
+<li><a href="#🧱-3-contracts"><span>🧱 3. <wbr/>Contracts</span></a></li>
+<li><a href="#🚚-4-migrations"><span>🚚 4. <wbr/>Migrations</span></a></li>
+<li><a href="#🐳-5-local-tron-node"><span>🐳 5. <wbr/>Local <wbr/>TRON <wbr/>Node</span></a></li>
+<li><a href="#📦-6-package"><span>📦 6. <wbr/>Package</span></a></li>
+<li><a href="#⚡-7-energy-sponsorship"><span>⚡ 7. <wbr/>Energy <wbr/>Sponsorship</span></a></li>
+<li><a href="#🔒-8-rules-every-project-keeps"><span>🔒 8. <wbr/>Rules <wbr/>Every <wbr/>Project <wbr/>Keeps</span></a></li>
+<li><a href="#🌱-9-creating-a-project-from-it"><span>🌱 9. <wbr/>Creating a <wbr/>Project <wbr/>From <wbr/>It</span></a></li>
+<li><a href="#🧭-10-scripts"><span>🧭 10. <wbr/>Scripts</span></a></li>
+<li><a href="#🧪-11-ci"><span>🧪 11. <wbr/>CI</span></a></li>
+<li><a href="#🚀-12-release"><span>🚀 12. <wbr/>Release</span></a></li>
+<li><a href="#🌿-13-git-flow"><span>🌿 13. <wbr/>Git <wbr/>Flow</span></a></li>
+<li><a href="#📁-14-layout"><span>📁 14. <wbr/>Layout</span></a></li>
+<li><a href="#📄-15-license"><span>📄 15. <wbr/>License</span></a></li></ul></div></details></div>
+<div class="site-menu">
+<nav class="tsd-navigation"><a href="modules.html">@itsaorg/tron-contracts-blueprint</a>
+<ul class="tsd-small-nested-navigation" id="tsd-nav-container">
+<li>Loading...</li></ul></nav></div></div></div><footer>
+<p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>
+<div class="overlay"></div></body></html>

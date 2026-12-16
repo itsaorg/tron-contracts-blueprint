@@ -1,0 +1,92 @@
+# =============================================================================
+# ✨ Feature request — GitHub issue form
+# =============================================================================
+# 📌 Purpose: the form on the New issue page. On submit, GitHub turns each
+#    field label into a Markdown heading in the issue body, so every label
+#    starts with its own emoji and the intro lists them as a table of contents.
+# ▶️ Example: the title becomes "✨ FR: add login".
+# ⚠️ Branch for this issue: feature/<issue>-<slug>, kebab-case, at most 50
+#    characters, without the title prefix (npm run gf:feature:start).
+# =============================================================================
+
+# 🏷️ name: chooser card title
+name: ✨ Feature request
+# 📄 description: one-line card subtitle
+description: Propose a new feature or a contract change
+# 🏷️ title: default issue title; replace <summary> before submitting
+title: "✨ FR: <summary>"
+# 🏷️ labels: labels applied when the issue is opened
+labels: ["✨ Feature Request", "📥 Needs Triage"]
+# 📋 body: ordered form elements
+body:
+  # 📝 markdown: intro, table of contents and flow; not a submitted field
+  - type: markdown
+    attributes:
+      value: |
+        ## ✨ Request a feature
+
+        Call out a breaking change in the proposed change.
+
+        ## 🗂️ Table Of Contents
+
+        - 🧩 Problem
+        - 💡 Proposed change
+        - ✅ Acceptance criteria
+        - 🔀 Alternatives considered (optional)
+        - 📎 Additional context (optional)
+
+        ## 🔁 From issue to merge
+
+        ```mermaid
+        flowchart LR
+            I["📝 ✨ Feature request issue"] --> T["🔎 Triage"]
+            T --> B["🌿 feature/&lt;issue&gt;-&lt;slug&gt;"]
+            B --> P["🔀 Pull request"]
+            P --> R["👀 Review + CI"]
+            R --> M["✅ Merge commit"]
+        ```
+  # 📝 textarea: problem
+  - type: textarea
+    id: problem
+    attributes:
+      label: "🧩 Problem"
+      description: "The gap this change closes."
+      placeholder: "Callers cannot … without …"
+    validations:
+      required: true
+  # 📝 textarea: change
+  - type: textarea
+    id: change
+    attributes:
+      label: "💡 Proposed change"
+      description: "What should change. Name new or changed exports, routes or scripts."
+      placeholder: "Add … to …"
+    validations:
+      required: true
+  # 📝 textarea: acceptance
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "✅ Acceptance criteria"
+      description: "How we know it is done."
+      placeholder: |
+        - [ ] `npm run check` passes
+        - [ ] A test covers …
+    validations:
+      required: true
+  # 📝 textarea: alternatives
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "🔀 Alternatives considered"
+      description: "Other options and why they lost."
+    validations:
+      required: false
+  # 📝 textarea: context
+  - type: textarea
+    id: context
+    attributes:
+      label: "📎 Additional context"
+      description: "Links, sketches or related issues."
+    validations:
+      required: false

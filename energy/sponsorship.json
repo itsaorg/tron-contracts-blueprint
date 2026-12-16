@@ -1,0 +1,26 @@
+{
+  "mainnet": {
+    "sponsorAccount": null,
+    "dailyBudgetEnergy": "0",
+    "contracts": {
+      "ExampleToken": {
+        "address": null,
+        "signer": "sponsor",
+        "consumeUserResourcePercent": 100,
+        "originEnergyLimit": "0"
+      }
+    }
+  },
+  "nile": {
+    "sponsorAccount": null,
+    "dailyBudgetEnergy": "0",
+    "contracts": {
+      "ExampleToken": {
+        "address": null,
+        "signer": "sponsor",
+        "consumeUserResourcePercent": 100,
+        "originEnergyLimit": "0"
+      }
+    }
+  }
+}

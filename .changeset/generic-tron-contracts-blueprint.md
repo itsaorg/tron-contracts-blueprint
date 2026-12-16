@@ -1,0 +1,5 @@
+---
+"@itsaorg/tron-contracts-blueprint": minor
+---
+
+I turned the template into the generic `@itsaorg/tron-contracts-blueprint`. I removed the project-specific contract suites, their second compiler profile, migrations, ABIs, readers, builders and tests, and put a minimal `ExampleToken` TRC-20 in their place, so every stage still runs: compile, ABI generation, migration 001 with params for `tre`, `nile` and `mainnet`, the Hardhat tests on the local TRON node (now the `tron-tre` container), and a typed `readBalanceOf`, `readTotalSupply` and `buildTransfer`. The library keeps the generic pieces: units, errors, the address book, the TronWeb surface and the contract-call helpers `callWords`, `callUint` and `buildCall`. It has itsaorg names and links, no workspace agent rules in `.claude/`, and no project board settings, and it uses the uniform ts-blueprint issue forms, PR template and labels. It now ships the ts-blueprint init CLI in `cli/`, so `npx @itsaorg/tron-contracts-blueprint init my-contracts` scaffolds a private project, and the release workflow publishes the template to npm only when `cli/main.js` is present.

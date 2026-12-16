@@ -1,0 +1,5 @@
+{
+  "name": "@itsaorg/tron-contracts-blueprint",
+  "entryPoints": ["../src/index.ts"],
+  "out": "../docs"
+}

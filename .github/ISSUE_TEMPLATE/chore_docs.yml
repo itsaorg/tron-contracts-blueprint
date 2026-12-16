@@ -1,0 +1,81 @@
+# =============================================================================
+# 🧹 Chore or docs — GitHub issue form
+# =============================================================================
+# 📌 Purpose: the form on the New issue page. On submit, GitHub turns each
+#    field label into a Markdown heading in the issue body, so every label
+#    starts with its own emoji and the intro lists them as a table of contents.
+# ▶️ Example: the title becomes "🧹 CHORE: add login".
+# ⚠️ Branch for this issue: feature/<issue>-<slug>, kebab-case, at most 50
+#    characters, without the title prefix (npm run gf:feature:start).
+# =============================================================================
+
+# 🏷️ name: chooser card title
+name: 🧹 Chore or docs
+# 📄 description: one-line card subtitle
+description: Maintenance, tooling, dependency or documentation work
+# 🏷️ title: default issue title; replace <summary> before submitting
+title: "🧹 CHORE: <summary>"
+# 🏷️ labels: labels applied when the issue is opened
+labels: ["🧹 Chore", "📥 Needs Triage"]
+# 📋 body: ordered form elements
+body:
+  # 📝 markdown: intro, table of contents and flow; not a submitted field
+  - type: markdown
+    attributes:
+      value: |
+        ## 🧹 Plan a chore
+
+        Use `📘 DOCS: <summary>` as the title for documentation-only work.
+
+        ## 🗂️ Table Of Contents
+
+        - 🛠️ Change
+        - ❓ Motivation
+        - 📏 Scope and out of scope (optional)
+        - ✅ Checklist (optional)
+
+        ## 🔁 From issue to merge
+
+        ```mermaid
+        flowchart LR
+            I["📝 🧹 Chore or docs issue"] --> T["🔎 Triage"]
+            T --> B["🌿 feature/&lt;issue&gt;-&lt;slug&gt;"]
+            B --> P["🔀 Pull request"]
+            P --> R["👀 Review + CI"]
+            R --> M["✅ Merge commit"]
+        ```
+  # 📝 textarea: change
+  - type: textarea
+    id: change
+    attributes:
+      label: "🛠️ Change"
+      description: "What to change, by file, script or document."
+    validations:
+      required: true
+  # 📝 textarea: motivation
+  - type: textarea
+    id: motivation
+    attributes:
+      label: "❓ Motivation"
+      description: "Why it is worth doing now."
+    validations:
+      required: true
+  # 📝 textarea: scope
+  - type: textarea
+    id: scope
+    attributes:
+      label: "📏 Scope and out of scope"
+      description: "What is included, and what is left for later."
+    validations:
+      required: false
+  # 📝 textarea: checklist
+  - type: textarea
+    id: checklist
+    attributes:
+      label: "✅ Checklist"
+      description: "Steps that prove it is done."
+      placeholder: |
+        - [ ] `npm run check` passes
+        - [ ] A test covers …
+    validations:
+      required: false

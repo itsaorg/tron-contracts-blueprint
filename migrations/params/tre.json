@@ -1,0 +1,8 @@
+{
+  "accounts": {
+    "holder": "signer:0"
+  },
+  "amounts": {
+    "initialSupply": "1000000000000"
+  }
+}

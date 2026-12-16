@@ -1,0 +1,113 @@
+# =============================================================================
+# 🐞 Bug report — GitHub issue form
+# =============================================================================
+# 📌 Purpose: the form on the New issue page. On submit, GitHub turns each
+#    field label into a Markdown heading in the issue body, so every label
+#    starts with its own emoji and the intro lists them as a table of contents.
+# ▶️ Example: the title becomes "🐞 BUG: add login".
+# ⚠️ Branch for this issue: feature/<issue>-<slug>, kebab-case, at most 50
+#    characters, without the title prefix (npm run gf:feature:start).
+# =============================================================================
+
+# 🏷️ name: chooser card title
+name: 🐞 Bug report
+# 📄 description: one-line card subtitle
+description: Report a defect in this repository
+# 🏷️ title: default issue title; replace <summary> before submitting
+title: "🐞 BUG: <summary>"
+# 🏷️ labels: labels applied when the issue is opened
+labels: ["🐞 Bug Report", "📥 Needs Triage"]
+# 📋 body: ordered form elements
+body:
+  # 📝 markdown: intro, table of contents and flow; not a submitted field
+  - type: markdown
+    attributes:
+      value: |
+        ## 🐞 Report a bug
+
+        Thanks for reporting a defect. If it is a vulnerability, stop and follow SECURITY.md instead.
+
+        ## 🗂️ Table Of Contents
+
+        - 🧾 Summary
+        - 🎯 Expected behavior
+        - 💥 Actual behavior
+        - 🔁 Steps to reproduce
+        - 💻 Environment
+        - 📜 Logs (optional)
+        - 📎 Additional context (optional)
+
+        ## 🔁 From issue to merge
+
+        ```mermaid
+        flowchart LR
+            I["📝 🐞 Bug report issue"] --> T["🔎 Triage"]
+            T --> B["🌿 feature/&lt;issue&gt;-&lt;slug&gt;"]
+            B --> P["🔀 Pull request"]
+            P --> R["👀 Review + CI"]
+            R --> M["✅ Merge commit"]
+        ```
+  # 📝 textarea: summary
+  - type: textarea
+    id: summary
+    attributes:
+      label: "🧾 Summary"
+      description: "What is broken, in one or two sentences."
+      placeholder: "The public export returns the wrong value when …"
+    validations:
+      required: true
+  # 📝 textarea: expected
+  - type: textarea
+    id: expected
+    attributes:
+      label: "🎯 Expected behavior"
+      description: "What the contract or docs say should happen."
+      placeholder: "The call should return …"
+    validations:
+      required: true
+  # 📝 textarea: actual
+  - type: textarea
+    id: actual
+    attributes:
+      label: "💥 Actual behavior"
+      description: "What happens instead. Paste the error message."
+      placeholder: "It throws …"
+    validations:
+      required: true
+  # 📝 textarea: steps
+  - type: textarea
+    id: steps
+    attributes:
+      label: "🔁 Steps to reproduce"
+      description: "The smallest steps that show the bug."
+      placeholder: |
+        1. npm run setup
+        2. …
+    validations:
+      required: true
+  # 📝 textarea: environment
+  - type: textarea
+    id: environment
+    attributes:
+      label: "💻 Environment"
+      description: "Node.js version, OS, and package version."
+      placeholder: "Node.js 26.x, Windows 11, v1.0.4"
+    validations:
+      required: true
+  # 📝 textarea: logs
+  - type: textarea
+    id: logs
+    attributes:
+      label: "📜 Logs"
+      description: "Relevant log output. Remove secrets first."
+      render: shell
+    validations:
+      required: false
+  # 📝 textarea: context
+  - type: textarea
+    id: context
+    attributes:
+      label: "📎 Additional context"
+      description: "Links, screenshots or a downstream repository."
+    validations:
+      required: false

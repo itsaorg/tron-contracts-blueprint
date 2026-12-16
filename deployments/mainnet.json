@@ -1,0 +1,8 @@
+{
+  "network": "mainnet",
+  "chainId": "0x2b6653dc",
+  "contracts": {
+    "ExampleToken": null
+  },
+  "migrations": []
+}
