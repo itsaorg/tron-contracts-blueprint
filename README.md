@@ -5,7 +5,12 @@
 
 # ⛓️ TRON Contracts Blueprint (`@itsaorg/tron-contracts-blueprint`)
 
-A GitHub template and an `npx` init CLI for TRON smart contracts in Solidity. It is derived from [`itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) and keeps its `.devenv` scripts, Husky, Changesets, Git Flow and `npm run check`. It adds Hardhat 2 with tron-solc through `@openzeppelin/hardhat-tron`, a local TRON node in Docker, numbered migrations with multisig proposals, generated ABIs, a per-network address book, energy sponsorship settings, and a typed TypeScript package with bigint reads and unsigned transaction builders.
+[![CI](https://github.com/itsaorg/tron-contracts-blueprint/actions/workflows/ci.yml/badge.svg)](https://github.com/itsaorg/tron-contracts-blueprint/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@itsaorg/tron-contracts-blueprint.svg)](https://www.npmjs.com/package/@itsaorg/tron-contracts-blueprint)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Node](https://img.shields.io/badge/node-26-brightgreen.svg)](https://nodejs.org/)
+
+Start a TRON smart contract project in Solidity with one command. It compiles with tron-solc through Hardhat 2 and `@openzeppelin/hardhat-tron`, tests on a local TRON node in Docker, deploys through numbered migrations that become unsigned multisig proposals on Nile and mainnet, and ships a typed TypeScript package with generated ABIs, a per-network address book, `bigint` reads and unsigned transaction builders. It also has the full [`@itsaorg/ts-blueprint`](https://github.com/itsaorg/ts-blueprint) toolchain: strict TypeScript, ESLint, Prettier, Vitest, Husky, Changesets, Git Flow scripts and CI.
 
 A minimal TRC-20, `ExampleToken`, runs through every stage, so each script has something real to compile, deploy and test. Replace it with your own contracts.
 
@@ -15,31 +20,40 @@ A minimal TRC-20, `ExampleToken`, runs through every stage, so each script has s
 
 - [⛓️ TRON Contracts Blueprint (`@itsaorg/tron-contracts-blueprint`)](#️-tron-contracts-blueprint-itsaorgtron-contracts-blueprint)
   - [📑 Table of Contents](#-table-of-contents)
-  - [🚀 1. Quick Start With the Init CLI](#-1-quick-start-with-the-init-cli)
-  - [🌳 2. Where the Blueprint Sits](#-2-where-the-blueprint-sits)
+  - [📋 1. Requirements](#-1-requirements)
+  - [🚀 2. Quick Start](#-2-quick-start)
   - [🧱 3. Contracts](#-3-contracts)
   - [🚚 4. Migrations](#-4-migrations)
   - [🐳 5. Local TRON Node](#-5-local-tron-node)
   - [📦 6. Package](#-6-package)
   - [⚡ 7. Energy Sponsorship](#-7-energy-sponsorship)
-  - [🔒 8. Rules Every Project Keeps](#-8-rules-every-project-keeps)
-  - [🌱 9. Creating a Project From It](#-9-creating-a-project-from-it)
-  - [🧭 10. Scripts](#-10-scripts)
-  - [🧪 11. CI](#-11-ci)
-  - [🚀 12. Release](#-12-release)
-  - [🌿 13. Git Flow](#-13-git-flow)
-  - [📁 14. Layout](#-14-layout)
+  - [🔒 8. Good Practices Built In](#-8-good-practices-built-in)
+  - [⌨️ 9. Everyday Commands](#️-9-everyday-commands)
+  - [🚢 10. Releasing Your Project](#-10-releasing-your-project)
+  - [🏗️ 11. Or Use It as a GitHub Template](#️-11-or-use-it-as-a-github-template)
+  - [📁 12. Layout](#-12-layout)
+  - [🙋 13. Help](#-13-help)
+  - [🤝 14. Contributing](#-14-contributing)
   - [📄 15. License](#-15-license)
 
 ---
 
-## 🚀 1. Quick Start With the Init CLI
+## 📋 1. Requirements
+
+- Node.js 26 and npm
+- Git
+- Docker, for the local TRON node and the contract tests
+- Git Flow AVH, if you want the branch scripts (`npm run gf:*`)
+
+On Windows, use Git Bash.
+
+## 🚀 2. Quick Start
 
 ```bash
 npx @itsaorg/tron-contracts-blueprint init my-contracts
 ```
 
-The CLI asks for the name, description, author and GitHub repository, then downloads this template at the tag that matches the CLI's version. It copies the files, sets the identity in `package.json`, `NOTICE` and `CITATION.cff`, starts a git repository on `develop`, and runs `npm run setup`. A project made from it is private: its `package.json` gets `"private": true` and has no `cli/` folder.
+The CLI asks for the name, description, author and GitHub repository, then downloads this blueprint at the tag that matches the CLI's version. It copies the files, sets the identity in `package.json`, `NOTICE` and `CITATION.cff`, starts a git repository with `main` and `develop`, and runs `npm run setup`. A project made from it is private: its `package.json` gets `"private": true` and has no `cli/` folder.
 
 Running it again in the same folder is safe. Files that already match are left alone, files you changed are kept, and `--force` overwrites them.
 
@@ -53,44 +67,22 @@ flowchart LR
     classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
 
-| Flag                            | What it does                                       |
-| :------------------------------ | :------------------------------------------------- |
-| `-y`, `--yes`                   | Takes the defaults and fails instead of asking.    |
-| `--name`, `--description`       | Sets the package name and description.             |
-| `--author`, `--repo <o/r>`      | Sets the author and the GitHub repository.         |
-| `--force`                       | Overwrites files you changed.                      |
-| `--dry-run`                     | Reports what it would do and writes nothing.       |
-| `--no-git`, `--no-install`      | Skips `git init` or `npm run setup`.               |
-| `--ref <tag>`, `--source <dir>` | Uses another tag, or a local copy of the template. |
+| Option                          | What it does                                        |
+| :------------------------------ | :-------------------------------------------------- |
+| `-y`, `--yes`                   | Takes every default and asks nothing.               |
+| `--name`, `--description`       | Sets the package name and description.              |
+| `--author`, `--repo <o/r>`      | Sets the author and the GitHub repository.          |
+| `--force`                       | Replaces files that differ from the blueprint.      |
+| `--dry-run`                     | Shows what it would do and writes nothing.          |
+| `--no-git`, `--no-install`      | Skips `git init` or `npm run setup`.                |
+| `--ref <tag>`, `--source <dir>` | Uses another tag, or a local copy of the blueprint. |
 
-The CLI in `cli/` is compiled from `ts-blueprint`'s `src/cli` with `npm run cli:export` there. It is not edited in this repository.
-
-You need Node.js 26 and Docker (for the local TRON node). After the CLI finishes:
+After the CLI finishes:
 
 ```bash
 npm run tron:node:start         # local TRON node on 127.0.0.1:9090
 npm run migrate:up -- tre       # deploy ExampleToken on it
 npm run check                   # the full gate, same as CI
-```
-
-## 🌳 2. Where the Blueprint Sits
-
-The blueprint gives the tooling, this template adds the TRON contract pipeline, and each project adds its own contracts.
-
-```mermaid
-flowchart LR
-    BP["📦 itsaorg/ts-blueprint<br/>.devenv · Husky · Changesets · Git Flow · init CLI"]:::blueprint
-    TPL["⛓️ itsaorg/tron-contracts-blueprint<br/>Hardhat 2 · tron-solc · TRE · migrations · ABIs"]:::template
-    P1["🪙 your token contracts"]:::project
-    P2["🏦 your protocol contracts"]:::project
-
-    BP --> TPL
-    TPL --> P1
-    TPL --> P2
-
-    classDef blueprint fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-    classDef template fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef project fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
 
 ## 🧱 3. Contracts
@@ -253,7 +245,7 @@ The `.sol` sources ship under `<package>/contracts/*` and the address book under
 }
 ```
 
-## 🔒 8. Rules Every Project Keeps
+## 🔒 8. Good Practices Built In
 
 ```mermaid
 flowchart LR
@@ -274,33 +266,9 @@ flowchart LR
 - The package builds transactions unsigned. A wallet or the multisig signs them.
 - Proposals carry the sha256 of each creation bytecode, so every signer can check it against their own build before signing.
 
-## 🌱 9. Creating a Project From It
+## ⌨️ 9. Everyday Commands
 
-The init CLI (§1) does all of this. To do it by hand instead:
-
-```mermaid
-flowchart TD
-    A["1️⃣ Use this template<br/>new repository, private"]:::step --> B["2️⃣ Clone it<br/>npm run setup"]:::step
-    B --> C["3️⃣ Rename: package.json, CITATION.cff,<br/>NOTICE; private: true, drop bin and cli/"]:::step
-    C --> D["4️⃣ Replace contracts/example/<br/>and migration 001"]:::step
-    D --> E["5️⃣ Set migrations/params and<br/>energy/sponsorship.json"]:::step
-    E --> F["✅ npm run check"]:::done
-
-    classDef step fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
-```
-
-1. On GitHub, **Use this template** and create a private repository. `main` holds the latest release.
-2. Clone it, then `npm run setup`.
-3. Set `name`, `description`, `repository`, `bugs` and `homepage` in `package.json`, and the title in `.github/CITATION.cff` and `NOTICE`. Set `"private": true`, and remove `bin`, `blueprint` and the `cli/` folder.
-4. Replace `contracts/example/` with your suite and rewrite `migrations/001-example-token.ts` before it runs anywhere but `tre`.
-5. Set the accounts and amounts in `migrations/params/<network>.json` when they are decided.
-
-To publish the package of a project, set `"private": false` and use npm trusted publishing (`npm run npm:trust`).
-
-## 🧭 10. Scripts
-
-Every command runs through `npm run` or a `./.devenv` script. The blueprint scripts are kept; these are the ones this template adds:
+Every tool runs through `npm run`. These are the commands you use most; your project's `.github/CONTRIBUTING.md` lists the rest and the branch and release flow.
 
 | Script                                              | What it does                                                                                                  |
 | :-------------------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
@@ -316,34 +284,6 @@ Every command runs through `npm run` or a `./.devenv` script. The blueprint scri
 | `npm run tron:node:start` / `tron:node:stop`        | Starts or removes the `tron-tre` node on port 9090.                                                           |
 | `npm run check`                                     | The full gate, same as CI: compile, ABIs, typecheck, format, lint, layout, unit, build, contract tests, pack. |
 
-```mermaid
-mindmap
-  root((⛓️ npm run))
-    🛠️ Develop
-      setup
-      tron:node:start
-      tron:node:stop
-    🧱 Contracts
-      hardhat:compile
-      hardhat:test
-      abi:generate
-      contracts:verify
-    🚚 Migrations
-      migrate:new
-      migrate:status
-      migrate:up
-      migrate:propose
-      migrate:record
-    🌿 Git Flow
-      gf:feature:start
-      gf:feature:publish
-      gf:feature:finish
-    🏷️ Release
-      changeset:add
-      changeset:version
-      git:tag:version
-```
-
 `npm run check` runs these steps in order and stops at the first failure. Docker must be running for `hardhat:test`.
 
 ```mermaid
@@ -357,86 +297,47 @@ flowchart LR
     classDef ok fill:#dcfce7,stroke:#16a34a,color:#14532d
 ```
 
-## 🧪 11. CI
+## 🚢 10. Releasing Your Project
 
-`.github/workflows/ci.yml` runs on every pull request into `main` or `develop` and on every push to them. The GitHub runner has Docker, so the contract tests run on a real local TRON node there too.
-
-```mermaid
-flowchart LR
-    EV["🔀 PR or push<br/>main · develop"]:::ev --> CO["⬇️ checkout"]:::s --> SU["🧰 setup<br/>Node from .nvmrc · npm clean-install"]:::s --> CH["✅ npm run check"]:::s --> PS["📦 npm run npm:pack:smoke"]:::s --> OK["🟢 ci / ci"]:::ok
-
-    classDef ev fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-    classDef s fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    classDef ok fill:#dcfce7,stroke:#16a34a,color:#14532d
-```
-
-## 🚀 12. Release
-
-On a `v*` tag, `.github/workflows/release.yml` runs `npm run check`, then `npm run npm:release`, then creates the GitHub Release with generated notes. The npm step runs only when `cli/main.js` exists, so this template publishes `@itsaorg/tron-contracts-blueprint` (the init CLI) and a project made from it skips that step.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Me as 🧑‍💻 maintainer
-    participant GH as 🐙 GitHub
-    participant WF as 🚀 release.yml
-    participant NPM as 📦 npm
-
-    Me->>GH: npm run git:tag:version -- --push (v0.3.0 on main)
-    GH->>WF: push tag v0.3.0
-    WF->>WF: npm clean-install · npm run check
-    WF->>NPM: npm run npm:release (template only, cli/ present)
-    WF->>GH: create GitHub Release v0.3.0 with generated notes
-    Me->>WF: npm run gh:run:watch -- release.yml v0.3.0
-```
-
-| Dependency                 | Where it comes from                                                   |
-| :------------------------- | :-------------------------------------------------------------------- |
-| `v<version>` tag on `main` | `npm run git:tag:version -- --push`, from the `package.json` version  |
-| The version bump           | `npm run changeset:version` on the release branch (Changesets)        |
-| `npm run check` passing    | The same gate as CI                                                   |
-| `id-token: write`          | npm trusted publishing for the template package (`npm run npm:trust`) |
-| `contents: write`          | Granted in `release.yml`, for the GitHub Release                      |
-
-## 🌿 13. Git Flow
-
-Work starts from an issue, lands on `develop` through a feature pull request with a merge commit, and reaches `main` through a release branch. Only `main` and `develop` stay once work is merged. `main` always holds the latest release, which is what **Use this template** copies.
-
-```mermaid
-gitGraph
-    commit id: "Initial commit"
-    branch develop
-    checkout develop
-    branch feature/1-example-token
-    checkout feature/1-example-token
-    commit id: "feat: example token"
-    checkout develop
-    merge feature/1-example-token id: "PR #2"
-    branch release/0.1.0
-    checkout release/0.1.0
-    commit id: "changeset:version"
-    checkout main
-    merge release/0.1.0 id: "v0.1.0" tag: "v0.1.0"
-    checkout develop
-    merge main id: "back-merge"
-```
+A `v*` tag on `main` runs `.github/workflows/release.yml`: it runs `npm run check` and creates the GitHub Release. A project starts private; to publish its package to npm, set `"private": false` and link npm trusted publishing once with `npm run npm:trust`.
 
 ```bash
-npm run gf:feature:start -- <issue>-<slug>      # branch off develop
-npm run changeset:add                           # skip only for docs and chores
-npm run gf:feature:publish -- --body-file .git/pr-body.md
-npm run gf:feature:finish -- --allow-unapproved --pr <n> --merge
-npm run gf:release:start -- <x.y.z>             # then npm run changeset:version
-npm run gf:release:publish                      # PR into main
-npm run gf:release:finish -- --allow-unapproved # after the PR merges
-npm run git:tag:version -- --push               # triggers release.yml
-npm run gh:run:watch -- release.yml v<x.y.z>    # follow the release run
+npm run gf:release:start -- 1.0.0
+npm run changeset:version
+npm run gf:release:publish
+npm run gf:release:finish
+npm run git:tag:version -- --push
 ```
 
-## 📁 14. Layout
+Deploying contracts is separate from a release: `npm run migrate:propose` writes the proposals, and your multisig signs and executes them.
+
+## 🏗️ 11. Or Use It as a GitHub Template
+
+The init CLI does all of this for you. To do it by hand from **Use this template** instead:
+
+```mermaid
+flowchart TD
+    A["1️⃣ Use this template<br/>new repository, private"]:::step --> B["2️⃣ Clone it<br/>npm run setup"]:::step
+    B --> C["3️⃣ Rename: package.json, CITATION.cff,<br/>NOTICE; private: true, drop bin and cli/"]:::step
+    C --> D["4️⃣ Replace contracts/example/<br/>and migration 001"]:::step
+    D --> E["5️⃣ Set migrations/params and<br/>energy/sponsorship.json"]:::step
+    E --> F["✅ npm run check"]:::done
+
+    classDef step fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef done fill:#dcfce7,stroke:#16a34a,color:#14532d
+```
+
+1. Open [itsaorg/tron-contracts-blueprint](https://github.com/itsaorg/tron-contracts-blueprint), click **Use this template**, tick **Include all branches**, and create a private repository.
+2. Clone it, then `npm run setup`.
+3. Set `name`, `description`, `repository`, `bugs` and `homepage` in `package.json`, and the title in `.github/CITATION.cff` and `NOTICE`. Set `"private": true`, and remove `bin`, `blueprint` and the `cli/` folder.
+4. Replace `contracts/example/` with your suite and rewrite `migrations/001-example-token.ts` before it runs anywhere but `tre`.
+5. Set the accounts and amounts in `migrations/params/<network>.json` when they are decided.
+
+To publish the package of a project, set `"private": false` and use npm trusted publishing (`npm run npm:trust`).
+
+## 📁 12. Layout
 
 ```text
-cli/                  # the init CLI, exported from ts-blueprint (do not edit)
 contracts/            # Solidity, one folder per suite, shipped in the package
 └── example/          # ExampleToken, the minimal TRC-20 every stage runs
 migrations/           # NNN-kebab-name.ts, run in order; params/<network>.json
@@ -449,9 +350,18 @@ hardhat.config.cjs    # tron-solc 0.8.26 profile and the local node
 tests/hardhat/        # contract and migration tests on the local TRON node
 tests/unit/           # package tests (vitest)
 tests/consumer/       # the package entry and package.json shape
-tests/devenv/         # blueprint .devenv helper tests
 ```
+
+## 🙋 13. Help
+
+- [How-to guides](.github/HOW-TO.md)
+- [Support](.github/SUPPORT.md)
+- [Security policy](.github/SECURITY.md)
+
+## 🤝 14. Contributing
+
+See [CONTRIBUTING](.github/CONTRIBUTING.md).
 
 ## 📄 15. License
 
-Apache-2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+[Apache-2.0](LICENSE). See also [`NOTICE`](NOTICE) and the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
